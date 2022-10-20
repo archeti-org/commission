@@ -456,7 +456,7 @@ class TestSaleCommission(TransactionCase):
         action = wizard.button_create()
         invoice = self.env["account.move"].browse(action["domain"][0][2])
         self.assertEqual(invoice.move_type, "in_invoice")
-        self.assertAlmostEqual(invoice.amount_total, 0)
+        self.assertAlmostEqual(invoice.tax_totals_json, 0)
 
     def test_res_partner_agent_propagation(self):
         partner = self.env["res.partner"].create(
